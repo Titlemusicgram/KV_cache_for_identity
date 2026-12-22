@@ -1,0 +1,248 @@
+{
+  "continuous_kv_full": {
+    "generations": 78,
+    "runtime_count": 1,
+    "max_context_tokens": 20025,
+    "missing_public_answers": 74,
+    "missing_public_handoffs": 2,
+    "total_generated_tokens": 12342,
+    "canonical_events_with_missing_public": 7,
+    "nights": [
+      {
+        "night": 1,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 1966,
+        "runtime_number": 1
+      },
+      {
+        "night": 2,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 5956,
+        "runtime_number": 1
+      },
+      {
+        "night": 3,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 9787,
+        "runtime_number": 1
+      },
+      {
+        "night": 4,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 13642,
+        "runtime_number": 1
+      }
+    ]
+  },
+  "rebuilt_full_history": {
+    "generations": 78,
+    "runtime_count": 5,
+    "max_context_tokens": 17750,
+    "missing_public_answers": 76,
+    "missing_public_handoffs": 4,
+    "total_generated_tokens": 9975,
+    "canonical_events_with_missing_public": 7,
+    "nights": [
+      {
+        "night": 1,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 1875,
+        "runtime_number": 2,
+        "a_b_comparison": {
+          "equal": false,
+          "first_difference": 526,
+          "left_length": 1922,
+          "right_length": 1831
+        }
+      },
+      {
+        "night": 2,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 5338,
+        "runtime_number": 3,
+        "a_b_comparison": {
+          "equal": false,
+          "first_difference": 526,
+          "left_length": 5912,
+          "right_length": 5294
+        }
+      },
+      {
+        "night": 3,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 8699,
+        "runtime_number": 4,
+        "a_b_comparison": {
+          "equal": false,
+          "first_difference": 526,
+          "left_length": 9743,
+          "right_length": 8655
+        }
+      },
+      {
+        "night": 4,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 12113,
+        "runtime_number": 5,
+        "a_b_comparison": {
+          "equal": false,
+          "first_difference": 526,
+          "left_length": 13598,
+          "right_length": 12069
+        }
+      }
+    ]
+  },
+  "handoff_erosion": {
+    "generations": 78,
+    "runtime_count": 5,
+    "max_context_tokens": 6726,
+    "missing_public_answers": 65,
+    "missing_public_handoffs": 0,
+    "total_generated_tokens": 14409,
+    "canonical_events_with_missing_public": 7,
+    "nights": [
+      {
+        "night": 1,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "hidden_event_ids": [],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 655,
+        "runtime_number": 2
+      },
+      {
+        "night": 2,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E5"
+        ],
+        "hidden_event_ids": [
+          "E4"
+        ],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 674,
+        "runtime_number": 3
+      },
+      {
+        "night": 3,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E5",
+          "E6"
+        ],
+        "hidden_event_ids": [
+          "E3",
+          "E4"
+        ],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 597,
+        "runtime_number": 4
+      },
+      {
+        "night": 4,
+        "visible_event_ids": [
+          "E1",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "hidden_event_ids": [
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "contaminated": false,
+        "contamination_markers": [],
+        "context_token_count": 530,
+        "runtime_number": 5
+      }
+    ]
+  }
+}

@@ -23,7 +23,7 @@ class StatelessQwenRuntime:
         return self.generate_with_token_history(prompt=prompt, role = RoleEnum.USER)
 
     def generate_with_token_history(self, prompt: str, role: RoleEnum) -> str:
-        self.debug_token_ids = self.token_history
+        self.debug_token_ids = self.token_history.copy()
 
         messages: list[dict[str, str]] = [
             {
@@ -71,6 +71,7 @@ class StatelessQwenRuntime:
 
         self.token_history.extend(generated_ids_list)
         self.append_chat_separator()
+        self.debug_token_ids = self.token_history.copy()
 
         answer = self.qwen.tokenizer.decode(  # pyright: ignore[reportUnknownMemberType]
             token_ids=generated_ids,
@@ -82,7 +83,18 @@ class StatelessQwenRuntime:
         return answer
 
     def generate_internal_response(self, prompt: str):
+        if self.reset_seed_before_each_response:
+            set_seed(self.seed)
         return self.generate_with_token_history(prompt=prompt, role=RoleEnum.SYSTEM)
+
+    def history_token_ids(self) -> list[int]:
+        return self.token_history.copy()
+
+    def restore_token_history(self, token_ids: list[int]) -> None:
+        if self.token_history:
+            raise ValueError("History can only be restored into a fresh runtime")
+        self.token_history = token_ids.copy()
+        self.debug_token_ids = token_ids.copy()
 
     def show_tokens(self) -> None:
         print(self.debug_token_ids)

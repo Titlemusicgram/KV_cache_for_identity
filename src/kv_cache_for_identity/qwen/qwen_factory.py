@@ -10,11 +10,14 @@ class QwenFactory:
     local_files_only: bool
     device_map: str | None
     dtype: dtype | None
+    revision: str | None = None
 
     def create_qwen(self) -> DearQwen:
+        revision_kwargs = {"revision": self.revision} if self.revision is not None else {}
         tokenizer: PreTrainedTokenizerBase = AutoTokenizer.from_pretrained( # type: ignore
             self.model_name,
             local_files_only=self.local_files_only,
+            **revision_kwargs,
         )
 
         if not isinstance(tokenizer, PreTrainedTokenizerBase):
@@ -25,7 +28,8 @@ class QwenFactory:
             local_files_only=self.local_files_only,
             dtype=self.dtype,
             device_map=self.device_map,
+            **revision_kwargs,
         )
         if self.device_map is not None:
-            print(model.hf_device_map)
+            print(getattr(model, "hf_device_map", None))
         return DearQwen(model=model, tokenizer=tokenizer)

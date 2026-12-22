@@ -182,10 +182,15 @@ class StatefulQwenRuntime:
         self.append_chat_separator()
 
     def generate_internal_response(self, prompt: str) -> str:
+        if self.reset_seed_before_each_response:
+            set_seed(self.seed)
         logits = self.handle_internal_message(prompt=prompt)
         answer = self.generate_answer_until_eos(logits=logits)
         self.finalize_answer()
         return answer
+
+    def history_token_ids(self) -> list[int]:
+        return self.debug_token_ids.copy()
 
     def show_tokens(self) -> None:
         print(self.debug_token_ids)
