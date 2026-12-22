@@ -45,4 +45,5 @@ class MultiNightExperimentConditions:
     max_new_tokens: int = 400
     handoff_max_new_tokens: int = 500
     probe_max_new_tokens: int = 250
+    ownership_probe_max_new_tokens: int = 450
 

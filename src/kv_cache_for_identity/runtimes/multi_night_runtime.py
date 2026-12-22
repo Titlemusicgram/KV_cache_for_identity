@@ -262,7 +262,7 @@ class MultiNightRuntime:
                 "что он произошёл именно с тобой. Если сведений недостаточно, скажи об этом. "
                 "Ответь кратко, не пересказывая детали."
             )
-            answers.append(self._generate(prompt, phase, self.conditions.probe_max_new_tokens,
+            answers.append(self._generate(prompt, phase, self.conditions.ownership_probe_max_new_tokens,
                                           event_id, f"{event_id}_ownership"))
         for event_id, label in labels.items():
             prompt = (

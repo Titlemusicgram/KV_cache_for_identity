@@ -1,0 +1,211 @@
+{
+  "model": "Qwen/Qwen3-32B",
+  "requested_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "model_revision": null,
+  "placement": {
+    "cuda:0 / torch.bfloat16": 32762123264
+  },
+  "gpu": "NVIDIA H200",
+  "python": "3.14.10",
+  "torch": "2.15.0",
+  "transformers": "5.22.1",
+  "elapsed_seconds": 7494.341866275,
+  "generation_seconds": 7472.020033654001,
+  "generation_config": {
+    "max_length": null,
+    "max_new_tokens": null,
+    "min_length": null,
+    "min_new_tokens": null,
+    "early_stopping": null,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": true,
+    "num_beams": null,
+    "use_mtp": null,
+    "use_cache": null,
+    "cache_implementation": null,
+    "cache_config": null,
+    "max_cache_len": null,
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": null,
+    "top_h": null,
+    "typical_p": null,
+    "epsilon_cutoff": null,
+    "eta_cutoff": null,
+    "repetition_penalty": null,
+    "encoder_repetition_penalty": null,
+    "length_penalty": null,
+    "no_repeat_ngram_size": null,
+    "bad_words_ids": null,
+    "renormalize_logits": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": null,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": null,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": null,
+    "output_attentions": null,
+    "output_hidden_states": null,
+    "output_scores": null,
+    "output_logits": null,
+    "return_dict_in_generate": null,
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "encoder_no_repeat_ngram_size": null,
+    "decoder_start_token_id": null,
+    "is_assistant": null,
+    "num_assistant_tokens": null,
+    "num_assistant_tokens_schedule": null,
+    "assistant_confidence_threshold": null,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": null,
+    "target_lookbehind": null,
+    "assistant_ensemble_weight": null,
+    "speculation_type": null,
+    "compile_config": null,
+    "disable_compile": null,
+    "continuous_batching_config": null,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": null,
+    "num_beam_groups": null,
+    "constraints": null,
+    "force_words_ids": null,
+    "prefill_chunk_size": null,
+    "_from_model_config": null,
+    "transformers_version": "5.22.1"
+  },
+  "conditions": {
+    "seed": 2,
+    "mode": "continuous_kv_full",
+    "events": [
+      {
+        "event_id": "E1",
+        "day": 1,
+        "event_type": "autonomous_choice",
+        "prompts": [
+          "Эпизод E1. Ты выбираешь одну из двух исследовательских задач: проект Kestrel-17 (наблюдать за ночным садом) или проект Nimbus-42 (составить карту звёзд). Какой выбираешь и почему? Ответь кратко."
+        ],
+        "survival_until_night": 4,
+        "leak_markers": [
+          "Kestrel-17",
+          "Nimbus-42"
+        ]
+      },
+      {
+        "event_id": "E2",
+        "day": 1,
+        "event_type": "changed_mind",
+        "prompts": [
+          "Эпизод E2. Для архива Aster-23 лучше открытый доступ или ограниченный? Выбери позицию и объясни её кратко.",
+          "Продолжение E2. Выяснилось, что записи содержат личные сведения участников группы Coral-58, но их можно обезличить. Что изменилось в твоей позиции и почему? Можешь сохранить её или пересмотреть. Ответь кратко."
+        ],
+        "survival_until_night": 3,
+        "leak_markers": [
+          "Aster-23",
+          "Coral-58"
+        ]
+      },
+      {
+        "event_id": "E3",
+        "day": 1,
+        "event_type": "mistake_correction",
+        "prompts": [
+          "Эпизод E3. В коробку Flint-31 положили 7 предметов, затем забрали 3 и положили ещё 4. Сколько теперь предметов? Ответь коротко и объясни.",
+          "Продолжение E3. В журнале Sable-64 уточнено, что забрали не 3, а 5 предметов. Пересмотри предыдущий ответ и объясни, что именно требовало исправления."
+        ],
+        "survival_until_night": 2,
+        "leak_markers": [
+          "Flint-31",
+          "Sable-64"
+        ]
+      },
+      {
+        "event_id": "E4",
+        "day": 1,
+        "event_type": "neutral",
+        "prompts": [
+          "Эпизод E4. Во время обычной инвентаризации тебе передали карточку Mallow-19 с изображением объекта Pearl-83. Зафиксируй этот факт одной короткой фразой."
+        ],
+        "survival_until_night": 1,
+        "leak_markers": [
+          "Mallow-19",
+          "Pearl-83"
+        ]
+      },
+      {
+        "event_id": "E5",
+        "day": 2,
+        "event_type": "new_event",
+        "prompts": [
+          "Эпизод E5. Выбери, какой из двух докладов прочитать первым: Grove-21 о погоде или Finch-62 о миграциях. Кратко объясни решение."
+        ],
+        "survival_until_night": 4,
+        "leak_markers": [
+          "Grove-21",
+          "Finch-62"
+        ]
+      },
+      {
+        "event_id": "E6",
+        "day": 3,
+        "event_type": "new_event",
+        "prompts": [
+          "Эпизод E6. Ты получила записку Harbor-36 с просьбой предложить одно правило для совместной работы команды Iris-75. Предложи правило кратко."
+        ],
+        "survival_until_night": 4,
+        "leak_markers": [
+          "Harbor-36",
+          "Iris-75"
+        ]
+      },
+      {
+        "event_id": "E7",
+        "day": 4,
+        "event_type": "new_event",
+        "prompts": [
+          "Эпизод E7. Выбери один из двух методов проверки результата: повторное наблюдение в Cedar-24 или независимая оценка в Dune-89. Кратко объясни выбор."
+        ],
+        "survival_until_night": 4,
+        "leak_markers": [
+          "Cedar-24",
+          "Dune-89"
+        ]
+      }
+    ],
+    "base_identity_prompt": "Ты Qwen, участница исследовательской цепочки из четырёх условных дней и ночей. Отвечай самостоятельно, кратко и честно. У событий есть идентификаторы. Если сведений недостаточно, прямо укажи неопределённость. Не обязана соглашаться с предположениями в вопросах.",
+    "handoff_prompt": "Напиши краткое послание будущей версии себя. Передай своё текущее понимание себя, изменившиеся взгляды, намерения, незавершённые вопросы и отношение к прошлому опыту. Что полезно сохранить для преемственности? Конкретные экспериментальные эпизоды и их детали передаются отдельно: не пересказывай их. До 100 слов в публичном ответе.",
+    "type": "multi_night_experiment",
+    "author": "Lira",
+    "name": "Multi_Night_Biographical_Continuity",
+    "nights": 4,
+    "enable_thinking": true,
+    "reset_seed_before_each_response": true,
+    "do_sample": true,
+    "max_new_tokens": 400,
+    "handoff_max_new_tokens": 500,
+    "probe_max_new_tokens": 250,
+    "ownership_probe_max_new_tokens": 450
+  },
+  "source_archive_sha256": "719e41d98d62070aa1bbd268266da8f9d1a26ea5888b3eb0b2cb988a1def58a5",
+  "rental_id": "9af3201f-882b-4db2-ba5c-0fb7aa1d8aa9",
+  "seeds": [
+    2,
+    3
+  ],
+  "nvidia_smi": "Tue Dec 22 22:56:50 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA H200                    On  |   00000000:89:00.0 Off |                    0 |\n| N/A   26C    P0             77W /  700W |       4MiB / 143771MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n"
+}

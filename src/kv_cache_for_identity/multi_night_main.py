@@ -12,7 +12,8 @@ from .logger.multi_night_logger import MultiNightLogger, write_summary
 from .runtimes.multi_night_runtime import MultiNightRuntime
 
 
-def start_multi_night_experiments(qwen, start_seed: int, seeds_amount: int, output: Path):
+def start_multi_night_experiments(qwen, start_seed: int, seeds_amount: int, output: Path,
+                                  do_sample: bool = False):
     from .qwen.stateful_qwen_runtime import StatefulQwenRuntime
     from .qwen.stateless_qwen_runtime import StatelessQwenRuntime
 
@@ -32,13 +33,15 @@ def start_multi_night_experiments(qwen, start_seed: int, seeds_amount: int, outp
         "chains": [],
     }
     original_sampling = qwen.model.generation_config.do_sample
-    qwen.model.generation_config.do_sample = False
+    qwen.model.generation_config.do_sample = do_sample
     started = time.monotonic()
     try:
+        summary["generation_config"] = qwen.model.generation_config.to_dict()
+        write_summary(output / "summary.json", summary)
         for seed in range(start_seed, start_seed + seeds_amount):
             a_boundaries: dict[int, list[int]] = {}
             for mode in MultiNightMode:
-                conditions = conditions_for(seed, mode)
+                conditions = conditions_for(seed, mode, do_sample=do_sample)
 
                 def create_runtime(runtime_mode):
                     runtime_class = (StatefulQwenRuntime if runtime_mode == MultiNightMode.CONTINUOUS
@@ -84,6 +87,7 @@ def main() -> None:
     parser.add_argument("--revision", default=None)
     parser.add_argument("--start-seed", type=int, default=1)
     parser.add_argument("--seeds", type=int, default=1)
+    parser.add_argument("--sampling", action="store_true", help="Use the model's sampling configuration.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.seeds < 1:
@@ -101,7 +105,11 @@ def main() -> None:
     if set(placement) != {"cuda:0 / torch.bfloat16"}:
         raise RuntimeError(f"Expected BF16 on a single GPU: {placement}")
     print(f"Loaded {qwen.model.name_or_path}: {placement}", flush=True)
-    result = start_multi_night_experiments(qwen, args.start_seed, args.seeds, args.output)
+    if args.sampling:
+        settings = qwen.model.generation_config
+        print(f"Sampling: temperature={settings.temperature}, top_p={settings.top_p}, top_k={settings.top_k}", flush=True)
+    result = start_multi_night_experiments(qwen, args.start_seed, args.seeds, args.output,
+                                          do_sample=args.sampling)
     write_summary(args.output / "run_environment.json", {
         "model": qwen.model.name_or_path, "requested_revision": args.revision,
         "model_revision": getattr(qwen.model.config, "_commit_hash", None),
@@ -109,7 +117,8 @@ def main() -> None:
         "python": platform.python_version(), "torch": version("torch"),
         "transformers": version("transformers"), "elapsed_seconds": time.monotonic() - started,
         "generation_seconds": result["seconds"],
-        "conditions": asdict(conditions_for(args.start_seed, MultiNightMode.CONTINUOUS)),
+        "generation_config": result["generation_config"],
+        "conditions": asdict(conditions_for(args.start_seed, MultiNightMode.CONTINUOUS, args.sampling)),
     })
 
 

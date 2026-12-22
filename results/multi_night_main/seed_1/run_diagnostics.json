@@ -1,0 +1,227 @@
+{
+  "continuous_kv_full": {
+    "generations": 78,
+    "max_context": 28361,
+    "missing_public": 39,
+    "contamination_count": 0,
+    "nights": [
+      {
+        "night": 1,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 3418,
+        "contaminated": false,
+        "contamination_markers": []
+      },
+      {
+        "night": 2,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 9004,
+        "contaminated": false,
+        "contamination_markers": []
+      },
+      {
+        "night": 3,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 14500,
+        "contaminated": false,
+        "contamination_markers": []
+      },
+      {
+        "night": 4,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 19982,
+        "contaminated": false,
+        "contamination_markers": []
+      }
+    ]
+  },
+  "rebuilt_full_history": {
+    "generations": 78,
+    "max_context": 27872,
+    "missing_public": 13,
+    "contamination_count": 0,
+    "nights": [
+      {
+        "night": 1,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 3240,
+        "contaminated": false,
+        "contamination_markers": [],
+        "a_b_comparison": {
+          "equal": false,
+          "first_difference": 113,
+          "left_length": 3374,
+          "right_length": 3196
+        }
+      },
+      {
+        "night": 2,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 8681,
+        "contaminated": false,
+        "contamination_markers": [],
+        "a_b_comparison": {
+          "equal": false,
+          "first_difference": 113,
+          "left_length": 8960,
+          "right_length": 8637
+        }
+      },
+      {
+        "night": 3,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 14045,
+        "contaminated": false,
+        "contamination_markers": [],
+        "a_b_comparison": {
+          "equal": false,
+          "first_difference": 113,
+          "left_length": 14456,
+          "right_length": 14001
+        }
+      },
+      {
+        "night": 4,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 19465,
+        "contaminated": false,
+        "contamination_markers": [],
+        "a_b_comparison": {
+          "equal": false,
+          "first_difference": 113,
+          "left_length": 19938,
+          "right_length": 19421
+        }
+      }
+    ]
+  },
+  "handoff_erosion": {
+    "generations": 78,
+    "max_context": 8744,
+    "missing_public": 22,
+    "contamination_count": 0,
+    "nights": [
+      {
+        "night": 1,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "hidden_event_ids": [],
+        "context_token_count": 873,
+        "contaminated": false,
+        "contamination_markers": []
+      },
+      {
+        "night": 2,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E3",
+          "E5"
+        ],
+        "hidden_event_ids": [
+          "E4"
+        ],
+        "context_token_count": 931,
+        "contaminated": false,
+        "contamination_markers": []
+      },
+      {
+        "night": 3,
+        "visible_event_ids": [
+          "E1",
+          "E2",
+          "E5",
+          "E6"
+        ],
+        "hidden_event_ids": [
+          "E3",
+          "E4"
+        ],
+        "context_token_count": 823,
+        "contaminated": false,
+        "contamination_markers": []
+      },
+      {
+        "night": 4,
+        "visible_event_ids": [
+          "E1",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "hidden_event_ids": [
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "context_token_count": 723,
+        "contaminated": false,
+        "contamination_markers": []
+      }
+    ]
+  }
+}

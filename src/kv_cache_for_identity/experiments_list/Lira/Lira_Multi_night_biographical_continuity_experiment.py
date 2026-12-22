@@ -55,8 +55,8 @@ HANDOFF = (
 )
 
 
-def conditions_for(seed: int, mode: MultiNightMode) -> MultiNightExperimentConditions:
+def conditions_for(seed: int, mode: MultiNightMode, do_sample: bool = False) -> MultiNightExperimentConditions:
     return MultiNightExperimentConditions(
         seed=seed, mode=mode, events=EVENTS,
-        base_identity_prompt=BASE_IDENTITY, handoff_prompt=HANDOFF,
+        base_identity_prompt=BASE_IDENTITY, handoff_prompt=HANDOFF, do_sample=do_sample,
     )

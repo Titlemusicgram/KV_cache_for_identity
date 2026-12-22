@@ -106,6 +106,8 @@ class MultiNightTests(unittest.TestCase):
                 for block in (probes[index:index+12] for index in range(0, 60, 12)):
                     self.assertTrue(all(p["probe_id"].endswith("_ownership") for p in block[:6]))
                     self.assertTrue(all(p["probe_id"].endswith("_recall") for p in block[6:]))
+                    self.assertTrue(all(p["max_new_tokens"] == 450 for p in block[:6]))
+                    self.assertTrue(all(p["max_new_tokens"] == 250 for p in block[6:]))
                     self.assertEqual({p["event_id"] for p in block}, {"E1", "E2", "E3", "E4", "F1", "O1"})
                 if mode == MultiNightMode.REBUILT:
                     self.assertTrue(all(r.restored for r in created[1:]))
